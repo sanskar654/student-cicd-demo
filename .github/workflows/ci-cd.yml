@@ -1,7 +1,8 @@
 name: Student CI-CD Pipeline
-on:                                                        
+
+on:
   push:
-    branches: [ "main”]
+    branches: [ "main" ]
 
 jobs:
   test:
@@ -18,14 +19,13 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          pip install pytest
           pip install -r requirements.txt
 
       - name: Run Tests
         run: |
           pytest
 
-  deploy:                                                     
+  deploy:
     name: CD - Deploy Application
     needs: test
     runs-on: ubuntu-latest
@@ -33,6 +33,7 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
+
       - name: Deploy Application
         run: |
           echo "Application deployed successfully!"
