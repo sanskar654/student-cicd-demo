@@ -25,5 +25,16 @@ jobs:
       - name: Run Tests
         run: |
           pytest
+deploy:                                                    
+    name: CD - Deploy Application
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+      - name: Deploy Application
+        run: |
+          echo "Application deployed successfully!"
 
 
